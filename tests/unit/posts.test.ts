@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   filterPostsByTopic,
   filterPublishedPosts,
+  formatDisplayDate,
   formatPostDate,
   getAdjacentPosts,
   getPostBySlug,
@@ -68,6 +69,12 @@ describe("posts", () => {
 
   it("formats dates as YYYY-MM-DD", () => {
     expect(formatPostDate(new Date("2022-05-22T12:00:00Z"))).toBe("2022-05-22");
+  });
+
+  it("formats display dates in UTC so midnight dates don't shift a day", () => {
+    expect(formatDisplayDate(new Date("2026-08-08T00:00:00Z"))).toBe(
+      "Aug 8, 2026",
+    );
   });
 
   it("returns adjacent posts in sorted order", () => {

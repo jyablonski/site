@@ -1,6 +1,6 @@
 ---
 import type { PostEntry } from "../lib/posts";
-import { formatPostDate, getPostHref } from "../lib/posts";
+import { formatDisplayDate, formatPostDate, getPostHref } from "../lib/posts";
 
 interface Props {
   post: PostEntry;
@@ -23,7 +23,7 @@ const href = getPostHref(post);
     {kindLabel && <span class="entry-row-kind post-kind">{kindLabel}</span>}
     <span class="entry-row-meta post-meta meta">
       <time class="post-date" datetime={formatPostDate(post.date)}>
-        {formatPostDate(post.date)}
+        {formatDisplayDate(post.date)}
       </time>
       <span class="post-read-time">{post.readTime}</span>
     </span>

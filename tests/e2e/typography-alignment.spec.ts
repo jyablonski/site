@@ -60,12 +60,13 @@ test.describe("typography alignment", () => {
     expect(firstRow.paddingRight).toBe(highlightedRow.paddingRight);
   });
 
-  test("meta columns stack on the right on project rows", async ({ page }) => {
+  test("meta sits on one right-aligned line on project rows", async ({
+    page,
+  }) => {
     await page.goto("/projects/");
     const projectMeta = await pickMetaStyles(page.locator(".project-meta"));
 
-    expect(projectMeta.flexDirection).toBe("column");
-    expect(projectMeta.alignItems).toBe("flex-end");
+    expect(projectMeta.flexDirection).toBe("row");
     expect(projectMeta.textAlign).toBe("right");
   });
 
@@ -103,17 +104,24 @@ test.describe("typography alignment", () => {
     const firstRow = rows.nth(0);
     const secondRow = rows.nth(1);
 
+    const readBg = () =>
+      firstRow.evaluate((el) => getComputedStyle(el).backgroundColor);
+
+    // Rows fade in their hover background, so wait for the color to settle
+    // (two equal reads 50ms apart) before comparing.
     await firstRow.hover();
-    const firstHoverBg = await firstRow.evaluate(
-      (el) => getComputedStyle(el).backgroundColor,
-    );
+    let firstHoverBg = "";
+    await expect
+      .poll(async () => {
+        const before = await readBg();
+        await page.waitForTimeout(50);
+        firstHoverBg = await readBg();
+        return before === firstHoverBg && firstHoverBg !== "rgba(0, 0, 0, 0)";
+      })
+      .toBe(true);
 
     await secondRow.hover();
-    const secondHoverBg = await secondRow.evaluate(
-      (el) => getComputedStyle(el).backgroundColor,
-    );
-
-    expect(firstHoverBg).toBe(secondHoverBg);
+    await expect(secondRow).toHaveCSS("background-color", firstHoverBg);
   });
 
   test("list row cards are fully clickable", async ({ page }) => {
