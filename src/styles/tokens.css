@@ -1,15 +1,16 @@
 :root {
-  --bg: #0b0d10;
-  --bg-raised: #11141a;
-  --rule: rgba(255, 255, 255, 0.06);
-  --rule-strong: rgba(255, 255, 255, 0.12);
-  --text: #e8eaef;
-  --text-dim: rgba(232, 234, 239, 0.58);
-  /* Secondary UI (labels, meta, chips); ~0.46 keeps hierarchy below --text-dim but reads on #0b0d10 */
-  --text-faint: rgba(232, 234, 239, 0.46);
-  --accent: #7aa7ff;
+  /* Neutrals are blue-tinted to match --accent. Ratios are WCAG contrast vs --bg;
+     small meta text needs >= 4.5:1, so don't drop --text-faint below that. */
+  --bg: #0e1116;
+  --bg-raised: #151a21;
+  --rule: #262c36;
+  --rule-strong: #343b47;
+  --text: #e6e9ef; /* 15.5:1 */
+  --text-dim: #b4bac4; /* 9.7:1 */
+  --text-faint: #8e96a3; /* 6.3:1 */
+  --accent: #7aa7ff; /* 7.9:1 */
   --accent-dim: rgba(122, 167, 255, 0.42);
-  --accent-chip-bg: rgba(122, 167, 255, 0.08);
+  --accent-chip-bg: rgba(122, 167, 255, 0.12);
   --success-dot: #52c178;
   --success-halo: rgba(82, 193, 120, 0.35);
 

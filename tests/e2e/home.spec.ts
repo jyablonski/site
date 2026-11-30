@@ -4,7 +4,7 @@ test("home page shows hero heading and featured work", async ({ page }) => {
   await page.goto("/");
   await expect(
     page.getByRole("heading", {
-      name: /Hey Im\s+Jacob/i,
+      name: /Hey, I'm\s+Jacob/i,
       level: 1,
     }),
   ).toBeVisible();

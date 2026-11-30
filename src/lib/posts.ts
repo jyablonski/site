@@ -42,6 +42,19 @@ export function formatPostDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
+// Frontmatter dates parse as UTC midnight; formatting in local time would shift them back a day in the Americas.
+const displayDateFormat = new Intl.DateTimeFormat("en-US", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+  year: "numeric",
+});
+
+/** Human-readable date for visible text ("Aug 8, 2026"). Keep formatPostDate for datetime attrs and JSON-LD. */
+export function formatDisplayDate(date: Date): string {
+  return displayDateFormat.format(date);
+}
+
 export function getAdjacentPosts(
   posts: PostEntry[],
   slug: string,

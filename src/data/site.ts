@@ -16,7 +16,7 @@ export const site = {
 } as const;
 
 export const homeContent = {
-  headline: "Hey Im ",
+  headline: "Hey, I'm ",
   headlineAccent: "Jacob",
   headlineEnd: "",
   subtitle: [

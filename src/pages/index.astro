@@ -54,8 +54,10 @@ const stackLine = homeContent.stack.join(" · ");
 </BaseLayout>
 
 <style>
+  /* The stack line belongs to the hero, so it sits at paragraph spacing rather than a full section gap. */
   .hero {
-    margin-bottom: var(--section-gap);
+    --hero-stack-gap: 1.25rem;
+    margin-bottom: var(--hero-stack-gap);
     margin-top: 0;
   }
 
@@ -63,7 +65,7 @@ const stackLine = homeContent.stack.join(" · ");
     color: var(--text-dim);
     font-size: 0.96875rem;
     line-height: 1.55;
-    margin: 1.25rem 0 0;
+    margin: var(--hero-stack-gap) 0 0;
     max-width: var(--text-max);
   }
 
@@ -79,13 +81,12 @@ const stackLine = homeContent.stack.join(" · ");
   }
 
   .see-all {
-    color: var(--text-faint);
+    color: var(--accent);
     font-size: var(--size-meta);
     text-decoration: none;
   }
 
   .see-all:hover {
-    color: var(--text-dim);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;

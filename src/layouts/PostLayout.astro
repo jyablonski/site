@@ -9,7 +9,7 @@ import {
   getPostDocumentTitle,
   shouldShowUpdatedDate,
 } from "../lib/post-seo";
-import { formatPostDate, getPostHref } from "../lib/posts";
+import { formatDisplayDate, formatPostDate, getPostHref } from "../lib/posts";
 import type { PostEntry } from "../lib/posts";
 
 interface Props {
@@ -39,14 +39,14 @@ const showUpdated = shouldShowUpdatedDate(post);
     <Fragment slot="masthead">
       <p class="post-meta-row meta">
         <time datetime={formatPostDate(post.date)}>
-          Published {formatPostDate(post.date)}
+          Published {formatDisplayDate(post.date)}
         </time>
         {
           showUpdated && post.updated && (
             <>
               <span aria-hidden="true"> · </span>
               <time datetime={formatPostDate(post.updated)}>
-                Updated {formatPostDate(post.updated)}
+                Updated {formatDisplayDate(post.updated)}
               </time>
             </>
           )
